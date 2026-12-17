@@ -23,6 +23,18 @@ example: | # <language-identifier>
   highlighted
 ```
 
+For a JetBrains-style language directive, put the comment immediately above a plain mapping key at the same indentation. Use a supported language identifier. Names are case-insensitive.
+
+```yaml
+example:
+  # language=JavaScript
+  code: |-
+    const message = "Hello!";
+  enabled: true
+```
+
+You can also use the inline form `code: |- # language=javascript`. Use this form if the YAML grammar treats the preceding line as a continuation of another value.
+
 To highlight all blocks from a point onwards, place a comment with the extension name followed by the language identifier.
 
 ```yaml
@@ -132,3 +144,7 @@ See [CONTRIBUTING](CONTRIBUTING.md)
 ## Release Notes
 
 See [CHANGELOG](CHANGELOG.md)
+
+## Testing language markers
+
+Use Node.js 20.6 or newer. Run `npm install --prefix test`, then `npm --prefix test test -- /path/to/resources/app/extensions` with the bundled extensions directory from your VS Code installation. On Linux the path defaults to `/usr/share/code/resources/app/extensions`.

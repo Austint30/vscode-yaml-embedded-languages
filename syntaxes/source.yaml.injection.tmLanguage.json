@@ -3855,7 +3855,2279 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:bat)\\s*)$",
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:bat)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.bat",
+          "patterns": [
+            {
+              "include": "source.batchfile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:bibtex)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.bibtex",
+          "patterns": [
+            {
+              "include": "text.bibtex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:c)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.c",
+          "patterns": [
+            {
+              "include": "source.c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:c#)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.c#",
+          "patterns": [
+            {
+              "include": "source.cs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:c\\+\\+)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.c\\+\\+",
+          "patterns": [
+            {
+              "include": "source.cpp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:clojure)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.clojure",
+          "patterns": [
+            {
+              "include": "source.clojure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:coffee)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.coffee",
+          "patterns": [
+            {
+              "include": "source.coffee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:cpp)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.cpp",
+          "patterns": [
+            {
+              "include": "source.cpp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:csharp)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.csharp",
+          "patterns": [
+            {
+              "include": "source.cs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:css)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.css",
+          "patterns": [
+            {
+              "include": "source.css"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:cuda)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.cuda",
+          "patterns": [
+            {
+              "include": "source.cuda-cpp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:dart)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.dart",
+          "patterns": [
+            {
+              "include": "source.dart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:diff)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.diff",
+          "patterns": [
+            {
+              "include": "source.diff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:dockercompose)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.dockercompose",
+          "patterns": [
+            {
+              "include": "source.yaml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:dockerfile)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.dockerfile",
+          "patterns": [
+            {
+              "include": "source.dockerfile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:f#)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.f#",
+          "patterns": [
+            {
+              "include": "source.fsharp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:fsharp)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.fsharp",
+          "patterns": [
+            {
+              "include": "source.fsharp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:go)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.go",
+          "patterns": [
+            {
+              "include": "source.go"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:groovy)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.groovy",
+          "patterns": [
+            {
+              "include": "source.groovy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:handlebars)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.handlebars",
+          "patterns": [
+            {
+              "include": "text.html.handlebars"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:hlsl)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.hlsl",
+          "patterns": [
+            {
+              "include": "source.hlsl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:html)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.html",
+          "patterns": [
+            {
+              "include": "text.html.derivative"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:ini)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.ini",
+          "patterns": [
+            {
+              "include": "source.ini"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:jade)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.jade",
+          "patterns": [
+            {
+              "include": "text.pug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:java)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.java",
+          "patterns": [
+            {
+              "include": "source.java"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:javascript)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.javascript",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:js)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.js",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:json)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.json",
+          "patterns": [
+            {
+              "include": "source.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:jsonc)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.jsonc",
+          "patterns": [
+            {
+              "include": "source.json.comments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:jsonl)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.jsonl",
+          "patterns": [
+            {
+              "include": "source.json.lines"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:jsx)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.jsx",
+          "patterns": [
+            {
+              "include": "source.js.jsx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:julia)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.julia",
+          "patterns": [
+            {
+              "include": "source.julia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:latex)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.latex",
+          "patterns": [
+            {
+              "include": "text.tex.latex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:less)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.less",
+          "patterns": [
+            {
+              "include": "source.css.less"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:log)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.log",
+          "patterns": [
+            {
+              "include": "text.log"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:lua)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.lua",
+          "patterns": [
+            {
+              "include": "source.lua"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:make)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.make",
+          "patterns": [
+            {
+              "include": "source.makefile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:makefile)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.makefile",
+          "patterns": [
+            {
+              "include": "source.makefile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:markdown)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.markdown",
+          "patterns": [
+            {
+              "include": "text.html.markdown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:math)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.math",
+          "patterns": [
+            {
+              "include": "text.html.markdown.math"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:objc)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.objc",
+          "patterns": [
+            {
+              "include": "source.objc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:objcpp)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.objcpp",
+          "patterns": [
+            {
+              "include": "source.objcpp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:perl)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.perl",
+          "patterns": [
+            {
+              "include": "source.perl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:php)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.php",
+          "patterns": [
+            {
+              "include": "text.html.php"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:pip)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.pip",
+          "patterns": [
+            {
+              "include": "source.pip-requirements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:powerfx)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.powerfx",
+          "patterns": [
+            {
+              "include": "source.js"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:powershell)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.powershell",
+          "patterns": [
+            {
+              "include": "source.powershell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:properties)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.properties",
+          "patterns": [
+            {
+              "include": "source.ini"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:py)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.py",
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:python)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.python",
+          "patterns": [
+            {
+              "include": "source.python"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:r)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.r",
+          "patterns": [
+            {
+              "include": "source.r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:raku)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.raku",
+          "patterns": [
+            {
+              "include": "source.perl.6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:razor)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.razor",
+          "patterns": [
+            {
+              "include": "text.html.cshtml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:regex)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.regex",
+          "patterns": [
+            {
+              "include": "source.js.regexp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:requirements)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.requirements",
+          "patterns": [
+            {
+              "include": "source.pip-requirements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:rst)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.rst",
+          "patterns": [
+            {
+              "include": "source.rst"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:ruby)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.ruby",
+          "patterns": [
+            {
+              "include": "source.ruby"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:rust)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.rust",
+          "patterns": [
+            {
+              "include": "source.rust"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:scss)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.scss",
+          "patterns": [
+            {
+              "include": "source.css.scss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:shaderlab)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.shaderlab",
+          "patterns": [
+            {
+              "include": "source.shaderlab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:shell)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.shell",
+          "patterns": [
+            {
+              "include": "source.shell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:sql)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.sql",
+          "patterns": [
+            {
+              "include": "source.sql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:swift)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.swift",
+          "patterns": [
+            {
+              "include": "source.swift"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:tex)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.tex",
+          "patterns": [
+            {
+              "include": "text.tex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:ts)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.ts",
+          "patterns": [
+            {
+              "include": "source.ts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:tsx)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.tsx",
+          "patterns": [
+            {
+              "include": "source.tsx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:typescript)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.typescript",
+          "patterns": [
+            {
+              "include": "source.ts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:vb)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.vb",
+          "patterns": [
+            {
+              "include": "source.asp.vb.net"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:xml)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.xml",
+          "patterns": [
+            {
+              "include": "text.xml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:xsl)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.xsl",
+          "patterns": [
+            {
+              "include": "text.xml.xsl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?<=^( *))#\\s*language=(?:yaml)\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "entity.name.type.yaml"
+        }
+      },
+      "while": "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+      "patterns": [
+        {
+          "begin": "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "entity.name.tag.yaml"
+            },
+            "3": {
+              "name": "punctuation.separator.map.value.yaml"
+            },
+            "4": {
+              "name": "keyword.control.flow.block-scalar.yaml"
+            }
+          },
+          "end": "\\G(?!\\1 |\\s*$)",
+          "contentName": "meta.embedded.inline.yaml",
+          "patterns": [
+            {
+              "include": "source.yaml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:bat)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -3888,7 +6160,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:bibtex)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:bibtex)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -3921,7 +6193,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:c)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:c)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -3954,7 +6226,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:c#)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:c#)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -3987,7 +6259,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:c\\+\\+)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:c\\+\\+)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4020,7 +6292,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:clojure)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:clojure)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4053,7 +6325,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:coffee)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:coffee)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4086,7 +6358,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:cpp)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:cpp)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4119,7 +6391,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:csharp)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:csharp)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4152,7 +6424,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:css)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:css)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4185,7 +6457,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:cuda)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:cuda)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4218,7 +6490,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:dart)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:dart)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4251,7 +6523,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:diff)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:diff)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4285,7 +6557,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:dockercompose)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:dockercompose)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4319,7 +6591,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:dockerfile)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:dockerfile)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4352,7 +6624,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:f#)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:f#)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4385,7 +6657,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:fsharp)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:fsharp)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4418,7 +6690,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:go)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:go)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4451,7 +6723,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:groovy)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:groovy)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4484,7 +6756,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:handlebars)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:handlebars)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4517,7 +6789,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:hlsl)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:hlsl)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4550,7 +6822,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:html)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:html)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4583,7 +6855,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:ini)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:ini)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4616,7 +6888,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:jade)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:jade)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4649,7 +6921,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:java)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:java)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4682,7 +6954,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:javascript)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:javascript)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4715,7 +6987,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:js)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:js)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4748,7 +7020,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:json)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:json)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4781,7 +7053,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:jsonc)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:jsonc)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4814,7 +7086,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:jsonl)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:jsonl)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4847,7 +7119,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:jsx)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:jsx)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4880,7 +7152,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:julia)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:julia)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4913,7 +7185,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:latex)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:latex)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4947,7 +7219,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:less)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:less)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -4980,7 +7252,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:log)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:log)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5013,7 +7285,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:lua)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:lua)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5046,7 +7318,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:make)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:make)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5079,7 +7351,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:makefile)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:makefile)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5112,7 +7384,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:markdown)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:markdown)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5146,7 +7418,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:math)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:math)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5179,7 +7451,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:objc)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:objc)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5212,7 +7484,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:objcpp)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:objcpp)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5245,7 +7517,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:perl)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:perl)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5278,7 +7550,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:php)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:php)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5311,7 +7583,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:pip)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:pip)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5344,7 +7616,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:powerfx)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:powerfx)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5377,7 +7649,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:powershell)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:powershell)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5410,7 +7682,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:properties)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:properties)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5443,7 +7715,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:py)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:py)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5476,7 +7748,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:python)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:python)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5509,7 +7781,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:r)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:r)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5542,7 +7814,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:raku)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:raku)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5575,7 +7847,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:razor)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:razor)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5608,7 +7880,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:regex)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:regex)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5641,7 +7913,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:requirements)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:requirements)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5674,7 +7946,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:rst)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:rst)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5707,7 +7979,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:ruby)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:ruby)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5740,7 +8012,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:rust)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:rust)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5773,7 +8045,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:scss)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:scss)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5806,7 +8078,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:shaderlab)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:shaderlab)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5839,7 +8111,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:shell)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:shell)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5872,7 +8144,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:sql)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:sql)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5905,7 +8177,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:swift)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:swift)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5938,7 +8210,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:tex)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:tex)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -5971,7 +8243,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:ts)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:ts)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -6004,7 +8276,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:tsx)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:tsx)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -6037,7 +8309,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:typescript)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:typescript)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -6070,7 +8342,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:vb)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:vb)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -6103,7 +8375,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:xml)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:xml)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -6136,7 +8408,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:xsl)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:xsl)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"
@@ -6169,7 +8441,7 @@
       ]
     },
     {
-      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:yaml)\\s*)$",
+      "begin": "(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:yaml)\\s*)$",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.flow.block-scalar.literal.yaml"

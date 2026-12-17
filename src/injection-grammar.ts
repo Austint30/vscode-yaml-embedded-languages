@@ -62,8 +62,29 @@ export class InjectionGrammar extends Writable {
           { include: this.injectionScopeName },
         ],
       })),
+      ...entries.map(([id, { scopeName }]) => ({
+        // A JetBrains directive names the language of the next block scalar.
+        // The YAML grammar may already have consumed some of the indentation.
+        begin: `(?i)(?<=^( *))#\\s*language=(?:${id})\\s*$`,
+        beginCaptures: { 0: { name: "entity.name.type.yaml" } },
+        while:
+          "(?<=^ *)(?=\\s*$| *(?<=^\\1 )| *(?<=^\\1)[\\w.-]+:[ \\t]+[|>][1-9]?[-+]?[ \\t]*$)",
+        patterns: [
+          {
+            begin: "\\G( *)([\\w.-]+)(:)[ \\t]+([|>][1-9]?[-+]?)[ \\t]*$",
+            beginCaptures: {
+              2: { name: "entity.name.tag.yaml" },
+              3: { name: "punctuation.separator.map.value.yaml" },
+              4: { name: "keyword.control.flow.block-scalar.yaml" },
+            },
+            end: "\\G(?!\\1 |\\s*$)",
+            contentName: `${this.embeddedScopeNamePrefix}.${id}`,
+            patterns: [{ include: scopeName }],
+          },
+        ],
+      })),
       ...entries.map(([id, { scopeName, stripIndent }]) => ({
-        begin: `(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:${id})\\s*)$`,
+        begin: `(?i)(?:(\\|)|(>))([1-9])?([-+])?\\s+(#\\s*(?:language=)?(?:${id})\\s*)$`,
         beginCaptures: {
           1: { name: "keyword.control.flow.block-scalar.literal.yaml" },
           2: { name: "keyword.control.flow.block-scalar.folded.yaml" },
