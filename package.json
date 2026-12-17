@@ -1,18 +1,18 @@
 {
   "name": "yaml-embedded-languages",
-  "version": "1.3.0",
-  "displayName": "YAML Embedded Languages",
+  "version": "1.3.1",
+  "displayName": "YAML Embedded Languages (JetBrains markers)",
   "description": "Support for syntax highlighting within YAML block-scalars.",
   "icon": "images/icon.png",
-  "publisher": "harrydowning",
+  "publisher": "austint30",
   "author": {
     "name": "Harry Downing",
     "email": "harrydowning.dev@gmail.com"
   },
-  "homepage": "https://github.com/harrydowning/vscode-yaml-embedded-languages#readme",
+  "homepage": "https://github.com/Austint30/vscode-yaml-embedded-languages/tree/codex/jetbrains-yaml-markers",
   "repository": {
     "type": "git",
-    "url": "https://github.com/harrydowning/vscode-yaml-embedded-languages.git"
+    "url": "https://github.com/Austint30/vscode-yaml-embedded-languages.git"
   },
   "license": "MIT",
   "engines": {
@@ -254,8 +254,6 @@
     "lint": "eslint",
     "format": "prettier . --check",
     "type": "tsc --noEmit",
-    "package": "vsce package",
-    "release": "gh release create v$npm_package_version --generate-notes yaml-embedded-languages-$npm_package_version.vsix",
-    "publish": "vsce publish"
+    "package": "vsce package"
   }
 }

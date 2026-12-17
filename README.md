@@ -1,18 +1,14 @@
-<div align="center">
+# YAML Embedded Languages (JetBrains markers)
 
-# YAML Embedded Languages
+This MIT-licensed fork of [Harry Downing’s YAML Embedded Languages](https://github.com/harrydowning/vscode-yaml-embedded-languages) adds support for JetBrains language comments in YAML.
 
-![GitHub License](https://img.shields.io/github/license/harrydowning/yaml-embedded-languages?style=for-the-badge)
-![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/harrydowning.yaml-embedded-languages?style=for-the-badge)
-![Visual Studio Marketplace Downloads](https://img.shields.io/visual-studio-marketplace/d/harrydowning.yaml-embedded-languages?style=for-the-badge&color=rebeccapurple)
-
-</div>
+[Download the VSIX from GitHub](https://github.com/Austint30/vscode-yaml-embedded-languages/releases/download/v1.3.1/yaml-embedded-languages-1.3.1.vsix). In VS Code, run **Extensions: Install from VSIX...**, choose the download and reload the window. Disable the original extension if installed, since both register the same grammars.
 
 ## Features
 
 Syntax highlighting within YAML block-scalars for [50+ built-in languages](#built-in-languages "Built-In Languages") and the ability to add highlighting for any other language with the [yaml-embedded-languages.include](#extension-settings "Extension Settings") configuration setting.
 
-![Example yaml file showing syntax highlighting](https://raw.githubusercontent.com/harrydowning/yaml-embedded-languages/master/images/example.png)
+![Example yaml file showing syntax highlighting](https://raw.githubusercontent.com/harrydowning/vscode-yaml-embedded-languages/master/images/example.png)
 
 ### Usage
 

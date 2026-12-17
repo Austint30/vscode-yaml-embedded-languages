@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ## [Unreleased]
 
+## 1.3.1 - 2026-12-17
+
+- Support JetBrains language comments above YAML block keys and on block headers.
+- Include the compiled extension for use as a VS Code workspace extension.
+
 ## [1.3.0] - 2024-10-15
 
 ### Changed
