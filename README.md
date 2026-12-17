@@ -2,7 +2,7 @@
 
 This MIT-licensed fork of [Harry Downing’s YAML Embedded Languages](https://github.com/harrydowning/vscode-yaml-embedded-languages) adds support for JetBrains language comments in YAML.
 
-[Download the VSIX from GitHub](https://github.com/Austint30/vscode-yaml-embedded-languages/releases/download/v1.3.1/yaml-embedded-languages-1.3.1.vsix). In VS Code, run **Extensions: Install from VSIX...**, choose the download and reload the window. Disable the original extension if installed, since both register the same grammars.
+[Download the VSIX from GitHub](https://github.com/Austint30/vscode-yaml-embedded-languages/releases/download/v1.3.2/yaml-embedded-languages-1.3.2.vsix). In VS Code, run **Extensions: Install from VSIX...**, choose the download and reload the window. Disable the original extension if installed, since both register the same grammars.
 
 ## Features
 
@@ -47,6 +47,25 @@ example: |
   not highlighted
 ```
 
+### GraphQL and Velocity templates
+
+The extension includes lightweight GraphQL and Velocity Template Language (VTL) grammars for YAML. No extra extension is required. These grammars provide syntax highlighting only.
+
+```yaml
+example:
+  # language=GraphQL
+  schema: |-
+    type Book { title: String! }
+  # language=vtl
+  template: !Sub
+    - |-
+      #set($title = "Example")
+      $title
+    - { label: value }
+```
+
+You can also put the directive directly above a list item such as `- |-`. AppSync `RequestMappingTemplate` and `ResponseMappingTemplate` block values default to VTL. Use an inline comment such as `ResponseMappingTemplate: | # language=json` to select another language.
+
 ### Built-In Languages
 
 The following list shows all valid identifiers for the built-in languages:
@@ -68,6 +87,7 @@ The following list shows all valid identifiers for the built-in languages:
 | dockerfile       | `dockerfile`          |
 | fsharp           | `fsharp`, `f#`        |
 | go               | `go`                  |
+| GraphQL          | `graphql`             |
 | groovy           | `groovy`              |
 | handlebars       | `handlebars`          |
 | hlsl             | `hlsl`                |
@@ -113,6 +133,7 @@ The following list shows all valid identifiers for the built-in languages:
 | typescript       | `ts`, `typescript`    |
 | typescriptreact  | `tsx`                 |
 | vb               | `vb`                  |
+| Velocity         | `vtl`                 |
 | xml              | `xml`                 |
 | xsl              | `xsl`                 |
 | yaml             | `yaml`                |

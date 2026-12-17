@@ -25,12 +25,22 @@ export class Package extends Writable {
       ...packageJson,
       contributes: {
         ...packageJson.contributes,
-        grammars: this.#injectionGrammars.map((injectionGrammar) => ({
-          path: injectionGrammar.path,
-          scopeName: injectionGrammar.scopeName,
-          injectTo: [injectionGrammar.injectionScopeName],
-          embeddedLanguages: this.#getEmbeddedLanguages(injectionGrammar),
+        languages: ["graphql", "vtl"].map((id) => ({
+          id: `yaml-embedded-${id}`,
         })),
+        grammars: [
+          ...["graphql", "vtl"].map((language) => ({
+            language: `yaml-embedded-${language}`,
+            scopeName: `source.${language}.yaml-embedded`,
+            path: `./syntaxes/${language}.tmLanguage.json`,
+          })),
+          ...this.#injectionGrammars.map((injectionGrammar) => ({
+            path: injectionGrammar.path,
+            scopeName: injectionGrammar.scopeName,
+            injectTo: [injectionGrammar.injectionScopeName],
+            embeddedLanguages: this.#getEmbeddedLanguages(injectionGrammar),
+          })),
+        ],
       },
     };
   }

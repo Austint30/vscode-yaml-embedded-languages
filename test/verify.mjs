@@ -39,6 +39,9 @@ async function main() {
     }
   }
 
+  for (const id of ["vtl", "graphql"]) {
+    register(path.join(extension, "syntaxes", id + ".tmLanguage.json"));
+  }
   const injection = register(
     path.join(extension, "syntaxes/source.yaml.injection.tmLanguage.json"),
   );
@@ -62,6 +65,8 @@ async function main() {
 
   const prefix = "meta.embedded.inline.";
   const cases = [
+    ["VTL", "#set($answer = 42)", "keyword.control.vtl"],
+    ["GraphQL", "type Book { title: String! }", "keyword.control.graphql"],
     ["JavaScript", "const text = 'Hello';", "storage.type.js"],
     ["Python", "def greet(): pass", "storage.type.function.python"],
     ["SQL", "SELECT 1", "keyword.other.DML.sql"],
@@ -75,6 +80,8 @@ async function main() {
     for (const header of [
       "    # language=" + language + "\n    code: |-",
       "    #language=" + language + "\n    code: >-",
+      "    # language=" + language + "\n    code: !Sub |-",
+      "    # language=" + language + "\n    - |-",
       "    code: |+ # language=" + language,
       "    code: | # " + language,
     ]) {
@@ -117,9 +124,45 @@ async function main() {
     assert(!lines.at(-1).some((scope) => scope.startsWith(prefix)), marker);
   }
 
+  const tagged = tokenize(
+    "example:\n  # language=vtl\n  code: !Sub\n    - |-\n      $item.name\n    - { name: value }\n  other: true",
+  );
+  assert(tagged[4].includes("variable.other.vtl"));
+  assert(!tagged[5].includes(prefix + "vtl"));
+  const resolver = tokenize(
+    [
+      "example:",
+      "  name: value",
+      "  # language=vtl",
+      "  RequestMappingTemplate: !Sub",
+      "    - |-",
+      '      #set($message = "Hello $name")',
+      "    - { name: value }",
+      "  ResponseMappingTemplate: |-",
+      "    $message",
+      "  next: true",
+    ].join("\n"),
+  );
+  assert(resolver[5].includes("keyword.control.vtl"));
+  assert(resolver[5].includes("variable.other.vtl"));
+  assert(!resolver[6].includes(prefix + "vtl"));
+  assert(resolver[8].includes("variable.other.vtl"));
+  assert(!resolver[9].includes(prefix + "vtl"));
+
+  const schema = tokenize(
+    "schema: | # language=GraphQL\n  query Find($id: ID!) { book(id: $id) { title } } # find a book\nnext: true",
+  );
+  for (const scope of [
+    "keyword.control.graphql",
+    "variable.other.graphql",
+    "comment.line.number-sign.graphql",
+  ]) {
+    assert(schema[1].includes(scope));
+  }
+  assert(!schema[2].includes(prefix + "graphql"));
   registry.dispose();
   console.log(
-    "Passed 24 language and marker combinations plus 3 negative controls.",
+    "Passed 48 combinations, tagged sequences, resolver and schema checks, and 3 negative controls.",
   );
 }
 

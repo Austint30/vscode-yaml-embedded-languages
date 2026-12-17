@@ -1,0 +1,69 @@
+{
+  "scopeName": "source.vtl.yaml-embedded",
+  "patterns": [
+    {
+      "name": "comment.line.double-number-sign.vtl",
+      "match": "##.*$"
+    },
+    {
+      "name": "comment.block.vtl",
+      "begin": "#\\*",
+      "end": "\\*#",
+      "patterns": []
+    },
+    {
+      "name": "keyword.control.vtl",
+      "match": "#\\{?(?:if|else|elseif|end|foreach|set|include|parse|evaluate|define|macro|stop|break|literal)\\b\\}?"
+    },
+    {
+      "name": "entity.name.function.vtl",
+      "match": "#@?[a-zA-Z_][\\w-]*"
+    },
+    {
+      "name": "variable.other.vtl",
+      "match": "\\$!?\\{?[a-zA-Z_][\\w-]*(?:\\.[a-zA-Z_][\\w-]*)*\\}?"
+    },
+    {
+      "name": "string.quoted.double.vtl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        },
+        {
+          "name": "variable.other.vtl",
+          "match": "\\$!?\\{?[a-zA-Z_][\\w-]*(?:\\.[a-zA-Z_][\\w-]*)*\\}?"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.vtl",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.language.vtl",
+      "match": "\\b(?:true|false|null)\\b"
+    },
+    {
+      "name": "constant.numeric.vtl",
+      "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    {
+      "name": "keyword.operator.vtl",
+      "match": "&&|\\|\\||==|!=|>=|<=|[!+*/%=<>-]"
+    },
+    {
+      "name": "punctuation.section.vtl",
+      "match": "[(){}\\[\\],:]"
+    }
+  ]
+}

@@ -54,6 +54,10 @@ export const LANGUAGES = {
   },
   fsharp: "source.fsharp",
   go: "source.go",
+  graphql: {
+    name: "yaml-embedded-graphql",
+    scopeName: "source.graphql.yaml-embedded",
+  },
   groovy: "source.groovy",
   handlebars: "text.html.handlebars",
   hlsl: "source.hlsl",
@@ -152,6 +156,7 @@ export const LANGUAGES = {
   },
   typescript: "source.ts",
   vb: "source.asp.vb.net",
+  vtl: { name: "yaml-embedded-vtl", scopeName: "source.vtl.yaml-embedded" },
   xml: "text.xml",
   xsl: "text.xml.xsl",
   yaml: {

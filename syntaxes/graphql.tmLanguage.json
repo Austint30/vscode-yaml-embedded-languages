@@ -1,0 +1,67 @@
+{
+  "scopeName": "source.graphql.yaml-embedded",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.graphql",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.triple.graphql",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.graphql",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "entity.name.function.directive.graphql",
+      "match": "@[_A-Za-z]\\w*"
+    },
+    {
+      "name": "variable.other.graphql",
+      "match": "\\$[_A-Za-z]\\w*"
+    },
+    {
+      "name": "keyword.control.graphql",
+      "match": "\\b(?:query|mutation|subscription|fragment|on|type|interface|union|enum|input|scalar|schema|extend|directive|implements|repeatable)\\b"
+    },
+    {
+      "name": "constant.language.graphql",
+      "match": "\\b(?:true|false|null)\\b"
+    },
+    {
+      "name": "constant.numeric.graphql",
+      "match": "-?\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+    },
+    {
+      "name": "entity.name.function.graphql",
+      "match": "\\b[_A-Za-z]\\w*(?=\\s*[:(])"
+    },
+    {
+      "name": "entity.name.type.graphql",
+      "match": "\\b[A-Z]\\w*"
+    },
+    {
+      "name": "variable.other.property.graphql",
+      "match": "\\b[_a-z]\\w*"
+    },
+    {
+      "name": "punctuation.section.graphql",
+      "match": "[(){}\\[\\],:!&|=]|\\.\\.\\."
+    }
+  ]
+}

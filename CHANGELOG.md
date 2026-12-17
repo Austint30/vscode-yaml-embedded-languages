@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ## [Unreleased]
 
+## 1.3.2 - 2026-12-17
+
+- Bundle GraphQL and Velocity syntax highlighting for YAML.
+- Support list items, tagged block scalars and AppSync mapping templates.
+
 ## 1.3.1 - 2026-12-17
 
 - Support JetBrains language comments above YAML block keys and on block headers.
